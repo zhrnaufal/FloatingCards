@@ -1,0 +1,267 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#141412;font-family:'Plus Jakarta Sans',sans-serif;overflow-x:hidden}
+
+.sp-wrap{background:#141412;padding:72px 24px 80px;width:100%;min-height:560px;position:relative;overflow:hidden}
+
+.section-label{text-align:center;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#555;margin-bottom:18px;display:flex;align-items:center;justify-content:center;gap:10px}
+.section-label::before,.section-label::after{content:'';width:28px;height:1px;background:#333}
+
+.sp-headline{text-align:center;margin-bottom:10px}
+.sp-headline h2{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;letter-spacing:-2px;line-height:1.07;color:#f0ede6}
+.sp-headline h2 .yl{color:#f5c518}
+.sp-desc{text-align:center;font-size:13px;color:#555;max-width:360px;margin:0 auto 32px;line-height:1.8}
+
+.cta-row{display:flex;justify-content:center;gap:12px;margin-bottom:60px}
+.cta-primary{display:inline-flex;align-items:center;gap:10px;background:#f5c518;color:#111;padding:12px 26px;border-radius:30px;font-size:13px;font-weight:700;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;letter-spacing:.3px}
+.cta-primary:hover{background:#e6b800;transform:translateY(-1px)}
+.cta-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#888;padding:12px 22px;border-radius:30px;font-size:13px;font-weight:500;border:1px solid #2a2a27;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s}
+.cta-secondary:hover{border-color:#555;color:#ccc}
+
+/* STAGE */
+.stage{position:relative;height:360px;width:100%;max-width:860px;margin:0 auto;perspective:1200px}
+
+/* base card */
+.fc{position:absolute;background:#1c1c1a;border:1px solid #2a2a27;border-radius:14px;overflow:hidden;transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s ease,opacity .4s ease}
+
+/* MAIN card */
+.fc-main{
+  width:260px;height:280px;
+  left:50%;top:0;
+  transform:translateX(-50%);
+  z-index:6;
+  box-shadow:0 24px 64px rgba(0,0,0,.7);
+  animation:floatMain 4s ease-in-out infinite
+}
+.fc-main:hover{transform:translateX(-50%) translateY(-8px) scale(1.02);box-shadow:0 32px 80px rgba(0,0,0,.8),0 0 0 1px #f5c51840}
+
+/* LEFT cards */
+.fc-l1{
+  width:190px;height:210px;
+  left:50%;top:35px;
+  transform:translateX(-310px) rotate(-7deg);
+  z-index:4;
+  box-shadow:0 16px 48px rgba(0,0,0,.6);
+  animation:floatL1 4.5s ease-in-out infinite;
+  animation-delay:.5s
+}
+.fc-l1:hover{transform:translateX(-310px) rotate(-3deg) translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 0 1px #f5c51830}
+
+.fc-l2{
+  width:155px;height:175px;
+  left:50%;top:55px;
+  transform:translateX(-470px) rotate(-12deg);
+  z-index:3;opacity:.65;
+  animation:floatL2 5s ease-in-out infinite;
+  animation-delay:1s
+}
+.fc-l2:hover{opacity:.9;transform:translateX(-470px) rotate(-8deg) translateY(-4px)}
+
+/* RIGHT cards */
+.fc-r1{
+  width:190px;height:210px;
+  left:50%;top:35px;
+  transform:translateX(120px) rotate(7deg);
+  z-index:4;
+  box-shadow:0 16px 48px rgba(0,0,0,.6);
+  animation:floatR1 4.8s ease-in-out infinite;
+  animation-delay:.3s
+}
+.fc-r1:hover{transform:translateX(120px) rotate(3deg) translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 0 1px #f5c51830}
+
+.fc-r2{
+  width:155px;height:175px;
+  left:50%;top:55px;
+  transform:translateX(315px) rotate(12deg);
+  z-index:3;opacity:.65;
+  animation:floatR2 5.2s ease-in-out infinite;
+  animation-delay:.8s
+}
+.fc-r2:hover{opacity:.9;transform:translateX(315px) rotate(8deg) translateY(-4px)}
+
+/* float keyframes */
+@keyframes floatMain{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-10px)}}
+@keyframes floatL1{0%,100%{transform:translateX(-310px) rotate(-7deg) translateY(0)}50%{transform:translateX(-310px) rotate(-7deg) translateY(-8px)}}
+@keyframes floatL2{0%,100%{transform:translateX(-470px) rotate(-12deg) translateY(0)}50%{transform:translateX(-470px) rotate(-12deg) translateY(-6px)}}
+@keyframes floatR1{0%,100%{transform:translateX(120px) rotate(7deg) translateY(0)}50%{transform:translateX(120px) rotate(7deg) translateY(-8px)}}
+@keyframes floatR2{0%,100%{transform:translateX(315px) rotate(12deg) translateY(0)}50%{transform:translateX(315px) rotate(12deg) translateY(-6px)}}
+
+/* card internals */
+.fc-bar{background:#222220;padding:9px 14px;display:flex;align-items:center;gap:5px;border-bottom:1px solid #2a2a27}
+.dot{width:7px;height:7px;border-radius:50%}
+.dot.r{background:#e05}
+.dot.y{background:#f90}
+.dot.g{background:#3c3}
+.fc-label{font-size:9px;color:#444;letter-spacing:.5px;margin-left:6px}
+
+.fc-body{padding:14px}
+.fc-thumb{width:100%;height:110px;background:#222220;border-radius:8px;display:flex;align-items:center;justify-content:center;border:1px solid #2a2a27;position:relative;margin-bottom:12px;overflow:hidden}
+.fc-thumb svg{width:32px;height:32px;opacity:.25}
+.cat-pill{position:absolute;top:8px;left:8px;font-size:8px;padding:3px 9px;background:#f5c518;color:#111;border-radius:3px;font-weight:800;letter-spacing:.5px}
+.fc-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:#e8e5de;margin-bottom:3px;letter-spacing:-.2px}
+.fc-sub{font-size:10px;color:#444;line-height:1.5}
+.fc-tags{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}
+.tag{font-size:8px;padding:2px 8px;border:1px solid #2a2a27;border-radius:3px;color:#555;letter-spacing:.3px}
+.tag.hl{background:#f5c51815;border-color:#f5c51840;color:#f5c518}
+
+/* side card internals */
+.sc-body{padding:12px;display:flex;flex-direction:column;height:calc(100% - 36px)}
+.sc-img{flex:1;background:#222220;border-radius:6px;display:flex;align-items:center;justify-content:center;border:1px solid #2a2a27;margin-bottom:10px;position:relative;overflow:hidden}
+.sc-img svg{width:24px;height:24px;opacity:.2}
+.sc-name{font-family:'Syne',sans-serif;font-size:11px;font-weight:800;color:#ccc;margin-bottom:2px}
+.sc-sub{font-size:9px;color:#444}
+.sc-pill{font-size:8px;padding:2px 8px;background:#f5c518;color:#111;border-radius:2px;font-weight:800;letter-spacing:.3px;display:inline-block;margin-bottom:6px}
+
+/* shimmer bars */
+.sh{height:6px;background:#222;border-radius:3px;margin-top:5px}
+.sh.w70{width:70%}.sh.w50{width:50%}.sh.w85{width:85%}
+
+/* bottom fade */
+.fade-bottom{position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(to bottom,transparent,#141412);z-index:10;pointer-events:none}
+
+/* strip */
+.cat-strip{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding-top:28px}
+.cs-item{display:flex;align-items:center;gap:6px;padding:6px 14px;border:1px solid #252523;border-radius:20px;background:#1a1a18;cursor:pointer;transition:all .2s}
+.cs-item:hover{border-color:#f5c518}
+.cs-item svg{width:13px;height:13px;opacity:.35;transition:opacity .2s}
+.cs-item:hover svg{opacity:1}
+.cs-item span{font-size:10px;color:#444;letter-spacing:.4px;transition:color .2s}
+.cs-item:hover span{color:#f5c518}
+.cs-sep{width:4px;height:4px;border-radius:50%;background:#252523}
+</style>
+
+<div class="sp-wrap">
+  <div class="section-label">Selected Work</div>
+
+  <div class="sp-headline">
+    <h2>A Glimpse of<br>My <span class="yl">Creative Work</span></h2>
+  </div>
+  <p class="sp-desc">From concept to final output — design, photography, video & marketing all in one place.</p>
+
+  <div class="cta-row">
+    <button class="cta-primary">
+      View All Projects
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="cta-secondary">Download CV</button>
+  </div>
+
+  <div class="stage">
+
+    <!-- FAR LEFT — Apparel -->
+    <div class="fc fc-l2">
+      <div class="fc-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="fc-label">apparel</span></div>
+      <div class="sc-body">
+        <div class="sc-img">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5c518" stroke-width="1.5"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg>
+          <span class="cat-pill" style="font-size:7px">Apparel</span>
+        </div>
+        <span class="sc-pill">Design</span>
+        <div class="sc-name">Apparel Design</div>
+        <div class="sc-sub">Custom clothing</div>
+      </div>
+    </div>
+
+    <!-- LEFT — Photography -->
+    <div class="fc fc-l1">
+      <div class="fc-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="fc-label">photography</span></div>
+      <div class="sc-body">
+        <div class="sc-img">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5c518" stroke-width="1.5"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span class="cat-pill" style="font-size:7px">Product</span>
+        </div>
+        <span class="sc-pill">Photography</span>
+        <div class="sc-name">Product Shoot</div>
+        <div class="sc-sub">E-commerce photography</div>
+        <div class="sh w70"></div>
+        <div class="sh w50"></div>
+      </div>
+    </div>
+
+    <!-- MAIN CENTER — Graphic Design -->
+    <div class="fc fc-main">
+      <div class="fc-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="fc-label">graphic design</span></div>
+      <div class="fc-body">
+        <div class="fc-thumb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5c518" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span class="cat-pill">Social Media</span>
+          <div style="position:absolute;bottom:7px;right:7px;font-size:8px;padding:2px 7px;background:rgba(0,0,0,.65);border:1px solid #333;border-radius:2px;color:#666">Azhoura Brand</div>
+        </div>
+        <div class="fc-name">Azhoura Campaign</div>
+        <div class="fc-sub">Social media design series</div>
+        <div class="fc-tags">
+          <span class="tag hl">Design</span>
+          <span class="tag">Canva</span>
+          <span class="tag">Illustrator</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT — Videography -->
+    <div class="fc fc-r1">
+      <div class="fc-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="fc-label">videography</span></div>
+      <div class="sc-body">
+        <div class="sc-img">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5c518" stroke-width="1.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <span class="cat-pill" style="font-size:7px">Video</span>
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+            <div style="width:28px;height:28px;border-radius:50%;background:#f5c51820;border:1px solid #f5c51840;display:flex;align-items:center;justify-content:center">
+              <svg width="10" height="10" viewBox="0 0 10 10"><polygon points="3,2 9,5 3,8" fill="#f5c518"/></svg>
+            </div>
+          </div>
+        </div>
+        <span class="sc-pill">Videography</span>
+        <div class="sc-name">Brand Video</div>
+        <div class="sc-sub">Cinematic product video</div>
+        <div class="sh w85"></div>
+        <div class="sh w50"></div>
+      </div>
+    </div>
+
+    <!-- FAR RIGHT — UI/UX -->
+    <div class="fc fc-r2">
+      <div class="fc-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="fc-label">ui/ux</span></div>
+      <div class="sc-body">
+        <div class="sc-img">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5c518" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="cat-pill" style="font-size:7px">UI/UX</span>
+        </div>
+        <span class="sc-pill">Design</span>
+        <div class="sc-name">Studee App</div>
+        <div class="sc-sub">Mobile UI design</div>
+      </div>
+    </div>
+
+    <div class="fade-bottom"></div>
+  </div>
+
+  <!-- category strip -->
+  <div class="cat-strip">
+    <div class="cs-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f5c518" stroke-width="1.5" width="13" height="13"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg>
+      <span>Graphic Design</span>
+    </div>
+    <div class="cs-sep"></div>
+    <div class="cs-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f5c518" stroke-width="1.5" width="13" height="13"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      <span>Photography</span>
+    </div>
+    <div class="cs-sep"></div>
+    <div class="cs-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f5c518" stroke-width="1.5" width="13" height="13"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+      <span>Videography</span>
+    </div>
+    <div class="cs-sep"></div>
+    <div class="cs-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f5c518" stroke-width="1.5" width="13" height="13"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.12 2.82 2 2 0 012.11 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l.46-.46a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      <span>Marketing</span>
+    </div>
+    <div class="cs-sep"></div>
+    <div class="cs-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f5c518" stroke-width="1.5" width="13" height="13"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>UI/UX</span>
+    </div>
+  </div>
+</div>
